@@ -1,0 +1,33 @@
+<h2>Admin: Properties</h2>
+
+<a href="/admin/properties/add">Add New Property</a>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Type</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% properties.forEach(p => { %>
+            <tr>
+                <td><%= p.title %></td>
+                <td><%= p.location %></td>
+                <td><%= p.price %></td>
+                <td><%= p.type %></td>
+                <td><img src="<%= p.image %>" width="80"/></td>
+                <td>
+                    <a href="/admin/properties/edit/<%= p._id %>">Edit</a>
+                    <form action="/admin/properties/delete/<%= p._id %>" method="POST" style="display:inline;">
+                        <button>Delete</button>
+                    </form>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>

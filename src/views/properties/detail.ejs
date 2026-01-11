@@ -1,0 +1,10 @@
+<h2><%= property.title %></h2>
+<img src="<%= property.image %>" style="width:100%;max-width:500px">
+
+<p><%= property.description %></p>
+<p>📍 <%= property.location %></p>
+<strong><%= property.price %></strong>
+
+<form action="/watchlist/<%= property._id %>" method="POST">
+    <button>Add to Watchlist</button>
+</form>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Raj Property Dealer</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Raj Property Dealer</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <% if (!user) { %>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register">Register</a></li>
+                <% } else { %>
+                    <li>Welcome,
+                        <%= user.name %>
+                    </li>
+                    <li><a href="/logout">Logout</a></li>
+                    <% } %>
+        </ul>
+    </nav>
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="animate__animated animate__fadeInDown">Find Your Dream Property</h1>
+            <p class="animate__animated animate__fadeInUp">Explore premium properties in Nepal with Raj Property Dealer</p>
+            <div class="search-bar animate__animated animate__fadeInUp animate__delay-1s">
+                <input type="text" placeholder="Search by city, location or property type" />
+                <button>Search</button>
+            </div>
+            <a href="#available-properties" class="btn animate__animated animate__fadeInUp animate__delay-2s">View Properties</a>
+        </div>
+    </section>
+
+
+    <!-- Available Properties Section -->
+    <section id="available-properties">
+        <h2>Available Properties</h2>
+        <div class="property-grid">
+            <div class="property-card animate__animated animate__fadeInUp">
+                <img src="/css/photos/p1.jpg" alt="Property Image">
+
+                <div class="property-info">
+                    <h3>Sunny Apartment</h3>
+                    <p>Price: NPR 5,500,000</p>
+                    <p>Location: Lazimpat, Kathmandu</p>
+                </div>
+            </div>
+            <div class="property-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                <img src="/css/photos/p2.jpg" alt="Property Image">
+
+                <div class="property-info">
+                    <h3>Luxury Villa</h3>
+                    <p>Price: NPR 12,000,000</p>
+                    <p>Location: Patan, Lalitpur</p>
+                </div>
+            </div>
+            <div class="property-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                <img src="/css/photos/p3.jpg" alt="Property Image">
+
+                <div class="property-info">
+                    <h3>Cozy Studio</h3>
+                    <p>Price: NPR 3,200,000</p>
+                    <p>Location: Thamel, Kathmandu</p>
+                </div>
+            </div>
+            <div class="property-card animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
+                <img src="/css/photos/p4.webp" alt="Property Image">
+
+                <div class="property-info">
+                    <h3>Modern Apartment</h3>
+                    <p>Price: NPR 7,800,000</p>
+                    <p>Location: Bhaktapur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Raj Property Dealer is committed to providing premium real estate services in Nepal. We help you find your dream home easily and efficiently.</p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card animate__animated animate__zoomIn">
+                <i class="fas fa-home"></i>
+                <h3>Property Buying & Selling</h3>
+                <p>We assist buyers and sellers in finding the perfect match with ease.</p>
+            </div>
+            <div class="service-card animate__animated animate__zoomIn" style="animation-delay: 0.2s;">
+                <i class="fas fa-list"></i>
+                <h3>Property Listing for Owners</h3>
+                <p>List your property with us and reach premium clients quickly.</p>
+            </div>
+            <div class="service-card animate__animated animate__zoomIn" style="animation-delay: 0.4s;">
+                <i class="fas fa-gavel"></i>
+                <h3>Consultation & Legal Assistance</h3>
+                <p>Expert advice and legal support for a hassle-free transaction.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form action="/api/inquiries" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required/>
+            <input type="email" name="email" placeholder="Your Email" required/>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Inquiry</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Raj Property Dealer. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/main.js"></script>
+
+
+</body>
+
+</html>

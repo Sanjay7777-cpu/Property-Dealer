@@ -1,0 +1,22 @@
+<h2>Available Properties</h2>
+
+<div class="grid">
+    <% properties.forEach(p => { %>
+        <div class="card">
+            <img src="<%= p.image %>">
+            <h4>
+                <%= p.title %>
+            </h4>
+            <p>
+                <%= p.location %>
+            </p>
+            <strong><%= p.price %></strong>
+
+            <a href="/properties/<%= p._id %>">View Details</a>
+
+            <form action="/watchlist/<%= p._id %>" method="POST">
+                <button>Add to Watchlist</button>
+            </form>
+        </div>
+        <% }) %>
+</div>

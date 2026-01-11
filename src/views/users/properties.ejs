@@ -1,0 +1,21 @@
+<div class="property-grid">
+    <% properties.forEach(property => { %>
+        <div class="property-card">
+            <img src="/<%= property.image.replace(/\\/g, '/') %>">
+
+            <h3>
+                <%= property.title %>
+            </h3>
+            <p>Location:
+                <%= property.location %>
+            </p>
+            <p>Price: $
+                <%= property.price %>
+            </p>
+
+            <form method="POST" action="/watchlist/add/<%= property._id %>">
+                <button class="btn">Add to Watchlist</button>
+            </form>
+        </div>
+        <% }) %>
+</div>

@@ -1,0 +1,11 @@
+<h2>Edit Property</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input name="title" value="<%= property.title %>" required><br>
+    <input name="location" value="<%= property.location %>" required><br>
+    <input name="price" value="<%= property.price %>" required><br>
+    <input name="type" value="<%= property.type %>" required><br>
+    <input type="file" name="image"><br>
+    <textarea name="description"><%= property.description %></textarea><br>
+    <button>Update Property</button>
+</form>
